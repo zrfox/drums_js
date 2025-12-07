@@ -1,0 +1,54 @@
+html, body {
+    background-color: gray;
+
+    height: 100vh;
+    margin: 0;
+    
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url("./pexels-biekir-2148554792-30729114.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+header {
+    display: flex;
+    flex-direction: row;
+}
+
+#drum-set {
+    display: flex;
+}
+
+
+button {
+    padding: 10px;
+    margin: 3px;
+    transition: all 0.07s;
+    font-size: 10px;
+    color:rgb(243, 243, 243);
+    font-weight: bold;
+    min-width: 90px;
+    background-color: rgb(156, 156, 156, 0.3);
+    border-color: rgb(156, 156, 156);
+    border-width: 2px;
+    border-radius: 3px;
+}
+
+.key-label {
+    display: flex;
+    justify-self: center;
+    font-size: 2rem;
+}
+
+
+button.active {
+    transform: scale(1.2);
+    border-color: blue;
+    box-shadow: 100em;
+    text-shadow: 0 0 4px;
+}
