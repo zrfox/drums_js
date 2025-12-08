@@ -13,43 +13,43 @@ const keyMap = {
 
 const div = document.getElementById('drum-set');
 
-div.addEventListener('click', (event) => {
-    let button = event.target.closest('button');
-    setClass(button);
+div.addEventListener('click', (e) => {
+    let button = e.target.closest('button');
     if (!button) {
         return;
     }
-    let wav = new Audio("../wavs/"+button.id+".wav")
-    wav.play();
-    setClass(button);
+    addTransition(button);
+    
+    removeTransition(button)
 
 });
 
-window.onkeydown = function(event) {
-    const buttonId = keyMap[event.key.toLowerCase()];
-    if(buttonId) {
-        setClass(buttonId);
-        let wav = new Audio("../wavs/"+buttonId+".wav")
-        wav.play();
-        setClass(buttonId);
-    }
-}
-    
-function setClass(button) {
-    if(!button) {
-        return;
-    }
-    else if(typeof(button) === "string") {
-        button = document.getElementById(button);
-    }
 
-    if (!button.classList.contains('active')) {
-        button.classList.add('active');
+
+function addTransition(button) {
+    console.log(button);
+    let buttonId;
+    console.log(typeof(button));
+    if (button.type === "keydown") {
+        buttonId = keyMap[button.key];
+
+
     }
     else {
-        setTimeout(() => {
-            button.classList.remove('active');
-        }, 100)
+        buttonId = keyMap[button.dataset.key];
+
+    }
+    if (buttonId) {
+        let wav = new Audio("../wavs/"+buttonId+".wav")
+        wav.play();
     }
 }
 
+function removeTransition(button) {
+    if (button.propertyName !== 'active') return;
+    this.classList.remove('active');
+}
+    
+const keys = document.querySelectorAll('.key');
+keys.forEach(key => key.addEventListener('transitionEnd', removeTransition));
+window.addEventListener('keydown', addTransition);
