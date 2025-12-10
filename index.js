@@ -43,7 +43,6 @@ function playAudio(buttonId) {
 
 // function removes CSS class active class from buttons once the button finishes transitioning to the new class (dictated by length of transition property in button CSS).
 function removeTransition(e) {
-    if (e.propertyName !== 'transform') return;
     e.target.classList.remove('active');
 }
 
