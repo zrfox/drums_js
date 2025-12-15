@@ -1,5 +1,23 @@
 
 
+let audioContext = new AudioContext();
+let buffer;
+let source;
+async function playSourceNode() {
+  const fetchedAudio = await fetch("../wavs/kick.wav")
+  buffer = await audioContext.decodeAudioData(await fetchedAudio.arrayBuffer());
+
+  source = audioContext.createBufferSource();
+  source.buffer = buffer;
+  source.connect(audioContext.destination);
+  source.start(0)
+  console.log("setInstrumentReverb called")
+}
+
+let test = document.getElementById('test');
+test.addEventListener('click', playSourceNode
+);
+
 var player;
 function onYouTubeIframeAPIReady() {
         console.log("YouTube API is ready!");
