@@ -1,29 +1,35 @@
 
+let reverbButton = document.getElementById('test');
+let reverbMuted = true;
+function setReverb() {
+  reverbMuted = !reverbMuted;
+}
+reverbButton.addEventListener('click', setReverb);
 
 let audioContext = new AudioContext();
 let arrayBuffer;
 let arrayBuffer2;
 let source;
 let convolver = audioContext.createConvolver();
-async function playSourceNode() {
+async function playSourceNode(buttonId) {
   console.log("playSourceNode called")
   try {
+    // fetch reverb for convolver node
     const fetchedAudio = await fetch("../wavs/impulse_responses/reverb.wav")
-    //source = audioContext.createBufferSource();
-    //source.buffer = arrayBuffer;
-    //source.connect(audioContext.destination);
-   //source.start(0)
     arrayBuffer = await audioContext.decodeAudioData(await fetchedAudio.arrayBuffer());
     convolver.buffer = arrayBuffer;
 
-    const fetchedAudio2 = await fetch("../wavs/kick.wav")
+    // fetch instrument wav for source node
+    const fetchedAudio2 = await fetch(`../wavs/${buttonId}.wav`)
     arrayBuffer2 = await audioContext.decodeAudioData(await fetchedAudio2.arrayBuffer());
     source = audioContext.createBufferSource();
     source.buffer = arrayBuffer2;
-    // trying to see if i should instead connect source to convolver and then convolver to audioContext.destination source.connect(audioContext.destination);
+
+    // daisy chain nodes
     source.connect(convolver);
     convolver.connect(audioContext.destination)
 
+    //play convoluted audio with source.start
     source.start(0)
   } catch (error) {
     console.error(`Error: ${error.message}`);
@@ -33,9 +39,9 @@ async function playSourceNode() {
   
 }
 
-let test = document.getElementById('test');
+/* let test = document.getElementById('test');
 test.addEventListener('click', playSourceNode
-);
+); */
 
 var player;
 function onYouTubeIframeAPIReady() {
@@ -111,8 +117,11 @@ window.addEventListener('keydown', (e) => {
 // plays audio for mouse click or keyboard after getting button's id.
 function playAudio(buttonId) {
     const button = document.getElementById(buttonId);
-    
-    if (button) {
+    if (button && !reverbMuted) {
+        playSourceNode(buttonId);
+        button.classList.add('active');
+    }
+    else if (button) {
         let wav = new Audio("../wavs/"+buttonId+".wav");
         wav.play();
         button.classList.add('active');
