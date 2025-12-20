@@ -1,17 +1,36 @@
 
 
 let audioContext = new AudioContext();
-let buffer;
+let arrayBuffer;
+let arrayBuffer2;
 let source;
+let convolver = audioContext.createConvolver();
 async function playSourceNode() {
-  const fetchedAudio = await fetch("../wavs/kick.wav")
-  buffer = await audioContext.decodeAudioData(await fetchedAudio.arrayBuffer());
+  console.log("playSourceNode called")
+  try {
+    const fetchedAudio = await fetch("../wavs/impulse_responses/reverb.wav")
+    //source = audioContext.createBufferSource();
+    //source.buffer = arrayBuffer;
+    //source.connect(audioContext.destination);
+   //source.start(0)
+    arrayBuffer = await audioContext.decodeAudioData(await fetchedAudio.arrayBuffer());
+    convolver.buffer = arrayBuffer;
 
-  source = audioContext.createBufferSource();
-  source.buffer = buffer;
-  source.connect(audioContext.destination);
-  source.start(0)
-  console.log("setInstrumentReverb called")
+    const fetchedAudio2 = await fetch("../wavs/kick.wav")
+    arrayBuffer2 = await audioContext.decodeAudioData(await fetchedAudio2.arrayBuffer());
+    source = audioContext.createBufferSource();
+    source.buffer = arrayBuffer2;
+    // trying to see if i should instead connect source to convolver and then convolver to audioContext.destination source.connect(audioContext.destination);
+    source.connect(convolver);
+    convolver.connect(audioContext.destination)
+
+    source.start(0)
+  } catch (error) {
+    console.error(`Error: ${error.message}`);
+  }
+
+
+  
 }
 
 let test = document.getElementById('test');
