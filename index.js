@@ -39,10 +39,6 @@ async function playSourceNode(buttonId) {
   
 }
 
-/* let test = document.getElementById('test');
-test.addEventListener('click', playSourceNode
-); */
-
 var player;
 function onYouTubeIframeAPIReady() {
         console.log("YouTube API is ready!");
