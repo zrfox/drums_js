@@ -8,7 +8,11 @@
     </head>
     <body>
         <div id="player" title="Youtube Player"></div>
-        <div>
+        <div id="instruments">
+            <div id="instrument-switch">
+                <button data-instrument="drums" class="selected">DRUMS <span class="hint">1</span></button>
+                <button data-instrument="keys">KEYS <span class="hint">2</span></button>
+            </div>
             <div id="drum-set">   
                 <button id="crash-1">
                     <span class="key-label">A</span>
@@ -51,9 +55,14 @@
                     BLOCK
                 </button>
             </div>
+            <div id="keys" hidden>
+                <div id="keys-info">Octave <span id="octave">4</span> &middot; Z / X to shift octave</div>
+                <div id="keyboard"></div>
+            </div>
         </div>
         <link rel="stylesheet" href="style.css">
         <script src="https://www.youtube.com/iframe_api"></script>
+        <script src="piano.js"></script>
         <script src="index.js"></script>
     </body>
 </html>
