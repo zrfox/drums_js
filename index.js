@@ -108,7 +108,7 @@ function playAudio(buttonId) {
     const button = document.getElementById(buttonId);
     
     if (button) {
-        let wav = new Audio("../wavs/"+buttonId+".wav");
+        let wav = new Audio("wavs/" + buttonId + ".wav");
         wav.play();
         button.classList.add('active');
     }
