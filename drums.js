@@ -3,20 +3,21 @@
 
 // key -> sound. Sounds with a wav file play it; toms are synthesized.
 const keyMap = {
+    ' ': 'kick',
     'a': 'crash-1',
     's': 'crash-2',
-    'd': 'shaker',
-    'f': 'kick',
     'g': 'hi-hat-open',
     'h': 'hi-hat-closed',
     'j': 'snare',
-    'k': 'cowbell',
     'l': 'ride',
-    ';': 'block',
     'r': 'tom-high',
     't': 'tom-mid',
     'y': 'tom-low',
     'u': 'tom-floor',
+    // percussion on the bottom row, in the same left-to-right order as on the kit
+    'c': 'shaker',
+    'b': 'cowbell',
+    'n': 'block',
 };
 
 // Pieces of the kit, in the 680 x 400 drawing. Later pieces are drawn on top.
@@ -24,16 +25,16 @@ const KIT_PIECES = [
     { id: 'crash-1', type: 'cymbal', x: 150, y: 95, r: 62, key: 'A', name: 'CRASH 1' },
     { id: 'crash-2', type: 'cymbal', x: 495, y: 80, r: 54, key: 'S', name: 'CRASH 2' },
     { id: 'ride', type: 'cymbal', x: 605, y: 200, r: 64, key: 'L', name: 'RIDE' },
-    { id: 'kick', type: 'kick', x: 340, y: 335, w: 110, h: 80, key: 'F', name: 'KICK' },
+    { id: 'kick', type: 'kick', x: 340, y: 335, w: 110, h: 80, key: 'SPACE', name: 'KICK' },
     { id: 'tom-high', type: 'drum', x: 290, y: 178, r: 36, key: 'R', name: 'HIGH' },
     { id: 'tom-mid', type: 'drum', x: 388, y: 172, r: 39, key: 'T', name: 'MID' },
     { id: 'tom-low', type: 'drum', x: 470, y: 255, r: 42, key: 'Y', name: 'LOW' },
     { id: 'tom-floor', type: 'drum', x: 548, y: 338, r: 48, key: 'U', name: 'FLOOR' },
     { id: 'snare', type: 'drum', x: 212, y: 285, r: 46, key: 'J', name: 'SNARE' },
     { id: 'hihat', type: 'hihat', x: 92, y: 238, r: 48, key: 'G / H', name: 'HI-HAT' },
-    { id: 'cowbell', type: 'small', x: 340, y: 102, w: 52, h: 28, key: 'K', name: 'BELL' },
-    { id: 'block', type: 'small', x: 640, y: 305, w: 60, h: 28, key: ';', name: 'BLOCK' },
-    { id: 'shaker', type: 'shaker', x: 58, y: 350, w: 80, h: 28, key: 'D', name: 'SHAKER' },
+    { id: 'cowbell', type: 'small', x: 340, y: 102, w: 52, h: 28, key: 'B', name: 'BELL' },
+    { id: 'block', type: 'small', x: 640, y: 305, w: 60, h: 28, key: 'N', name: 'BLOCK' },
+    { id: 'shaker', type: 'shaker', x: 58, y: 350, w: 80, h: 28, key: 'C', name: 'SHAKER' },
 ];
 
 // sound -> piece that shows it
@@ -147,7 +148,7 @@ function playDrum(soundId) {
     if (soundId in TOM_PITCHES) {
         playTom(soundId);
     } else {
-        new Audio('wavs/' + soundId + '.wav').play();
+        playSample(soundId);
     }
     showHit(pieceForSound(soundId));
 }
@@ -225,3 +226,5 @@ drumSetEl.addEventListener('pointerdown', (e) => {
 });
 
 renderKit();
+// decode the drum samples once up front so hits play straight from memory
+loadSamples(Object.values(keyMap).filter(soundId => !(soundId in TOM_PITCHES)));

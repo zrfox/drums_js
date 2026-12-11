@@ -76,6 +76,9 @@ window.addEventListener('keydown', (e) => {
     }
     const key = e.key.toLowerCase();
     if (instrument === 'drums') {
+        if (keyMap[key]) {
+            e.preventDefault(); // Space would otherwise scroll the page
+        }
         if (!e.repeat) {
             drumKeyDown(key);
         }

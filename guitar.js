@@ -127,7 +127,7 @@ function pluckBuffer(ctx, frequency, muted) {
     }
     const sampleRate = ctx.sampleRate;
     const period = Math.floor(sampleRate / frequency);
-    const seconds = muted ? 0.35 : 3.5;
+    const seconds = muted ? 0.35 : 3;
     const decay = muted ? 0.9 : 0.996;
     const buffer = ctx.createBuffer(1, Math.floor(sampleRate * seconds), sampleRate);
     const data = buffer.getChannelData(0);
@@ -510,5 +510,28 @@ function guitarReset() {
     updateGuitarControls();
 }
 
+// Prepare every note the guitar can play while the page is idle, so the first strum
+// of a chord doesn't wait for its notes to be computed. Fret 17 is the highest reachable
+// (hand position 6 + key offset 9 + a power chord's fifth).
+function precomputeGuitarNotes() {
+    const jobs = [];
+    for (let midi = OPEN_STRINGS[0]; midi <= OPEN_STRINGS[5] + 17; midi++) {
+        jobs.push([midi, false], [midi, true]);
+    }
+    const idle = window.requestIdleCallback || (callback => setTimeout(callback, 1));
+    function work() {
+        // a few notes at a time keeps the page responsive while the video loads
+        for (let i = 0; i < 4 && jobs.length; i++) {
+            const [midi, muted] = jobs.shift();
+            pluckBuffer(audioCtx, midiToFrequency(midi), muted);
+        }
+        if (jobs.length) {
+            idle(work);
+        }
+    }
+    idle(work);
+}
+
 updateGuitarControls();
 renderFretboard();
+precomputeGuitarNotes();
