@@ -1,7 +1,7 @@
 html, body {
     background-color: gray;
 
-    height: 100vh;
+    min-height: 100vh; /* grow and scroll instead of cutting off the instruments */
     margin: 0;
     
 }
@@ -14,6 +14,9 @@ body {
     background-image: url("./pexels-biekir-2148554792-30729114.jpg");
     background-size: cover;
     background-repeat: no-repeat;
+    background-attachment: fixed;
+    padding: 20px 0;
+    box-sizing: border-box;
 }
 
 #player {
@@ -25,9 +28,24 @@ header {
     flex-direction: row;
 }
 
+/* two rows like the computer keyboard: toms on the top row above F G H J */
 #drum-set {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(10, auto);
 }
+
+#drum-set button {
+    grid-row: 2;
+}
+
+#drum-set button.tom {
+    grid-row: 1;
+}
+
+#tom-high { grid-column: 4; }
+#tom-mid { grid-column: 5; }
+#tom-low { grid-column: 6; }
+#tom-floor { grid-column: 7; }
 
 
 [hidden] {
