@@ -4,7 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta http-equiv="X-UA-Compatible" content="ie=edge">
-        <title>Drums</title>
+        <title>Play Along</title>
     </head>
     <body>
         <div id="player" title="Youtube Player"></div>
@@ -12,6 +12,7 @@
             <div id="instrument-switch">
                 <button data-instrument="drums" class="selected">DRUMS <span class="hint">1</span></button>
                 <button data-instrument="keys">KEYS <span class="hint">2</span></button>
+                <button data-instrument="guitar">GUITAR <span class="hint">3</span></button>
             </div>
             <div id="drum-set">
                 <button id="tom-high" class="tom">
@@ -75,10 +76,33 @@
                 <div id="keys-info">Octave <span id="octave">4</span> &middot; Z / X to shift octave</div>
                 <div id="keyboard"></div>
             </div>
+            <div id="guitar" hidden>
+                <div id="guitar-controls">
+                    <div class="segmented" id="guitar-modes">
+                        <button data-mode="chord">CHORDS</button>
+                        <button data-mode="power">POWER</button>
+                        <button data-mode="lead">LEAD</button>
+                    </div>
+                    <div class="segmented">
+                        <button id="pos-down" aria-label="Move down the neck">&#9664;</button>
+                        <span id="guitar-position">Capo 0</span>
+                        <button id="pos-up" aria-label="Move up the neck">&#9654;</button>
+                    </div>
+                    <div class="segmented">
+                        <button id="guitar-tone">CLEAN</button>
+                        <button id="guitar-mute">PALM MUTE</button>
+                    </div>
+                </div>
+                <div id="guitar-chords"></div>
+                <div id="fretboard"></div>
+                <div id="guitar-help"></div>
+            </div>
         </div>
         <link rel="stylesheet" href="style.css">
         <script src="https://www.youtube.com/iframe_api"></script>
+        <script src="audio.js"></script>
         <script src="piano.js"></script>
+        <script src="guitar.js"></script>
         <script src="index.js"></script>
     </body>
 </html>

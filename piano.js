@@ -18,30 +18,7 @@ const MIN_OCTAVE = 1;
 const MAX_OCTAVE = 7;
 let octave = 4;
 
-// ---------- sound ----------
-
-let audioCtx;
-let masterGain;
-
-// Browsers only allow audio after a user gesture, so the context is created on first use.
-function getAudioContext() {
-    if (!audioCtx) {
-        audioCtx = new AudioContext();
-        const compressor = audioCtx.createDynamicsCompressor(); // keeps chords from clipping
-        masterGain = audioCtx.createGain();
-        masterGain.gain.value = 0.4;
-        masterGain.connect(compressor);
-        compressor.connect(audioCtx.destination);
-    }
-    if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-    }
-    return audioCtx;
-}
-
-function midiToFrequency(midi) {
-    return 440 * Math.pow(2, (midi - 69) / 12);
-}
+// ---------- sound (shared audio setup is in audio.js) ----------
 
 // offset -> { oscillators, gain } for notes currently sounding
 const activeNotes = new Map();

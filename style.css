@@ -201,3 +201,128 @@ header {
 .piano-key.black.active {
     background-color: rgb(70, 110, 255);
 }
+
+
+/* ---------- guitar ---------- */
+
+#guitar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-family: sans-serif;
+}
+
+#guitar-controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.segmented {
+    display: flex;
+    align-items: center;
+    border: 2px solid rgb(156, 156, 156);
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: rgba(40, 40, 40, 0.5);
+}
+
+#guitar button {
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: rgb(243, 243, 243);
+    background-color: rgba(40, 40, 40, 0.5);
+    border: none;
+    cursor: pointer;
+}
+
+#guitar button.selected {
+    background-color: rgba(70, 110, 255, 0.75);
+}
+
+#guitar-position {
+    min-width: 64px;
+    text-align: center;
+    color: rgb(243, 243, 243);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+#guitar-chords {
+    display: flex;
+    gap: 4px;
+}
+
+#guitar-chords button {
+    min-width: 56px;
+    border: 2px solid rgb(156, 156, 156) !important;
+    border-radius: 4px;
+    font-size: 14px !important;
+}
+
+#guitar-chords .chord-key {
+    display: block;
+    font-size: 10px;
+    opacity: 0.7;
+}
+
+#fretboard {
+    background-color: rgba(20, 20, 20, 0.6);
+    border-radius: 4px;
+    padding: 6px;
+    user-select: none;
+    touch-action: none;
+}
+
+#fretboard svg {
+    display: block;
+}
+
+#fretboard .wood { fill: rgb(70, 42, 25); }
+#fretboard .inlay { fill: rgba(240, 230, 210, 0.55); }
+#fretboard .nut { fill: rgb(235, 228, 210); }
+#fretboard .fret { stroke: rgb(190, 190, 190); stroke-width: 2.5; }
+#fretboard .string { stroke: rgb(215, 205, 180); }
+#fretboard .capo { fill: rgba(30, 30, 30, 0.85); }
+#fretboard .string-name,
+#fretboard .fret-number {
+    fill: rgb(220, 220, 220);
+    font-size: 12px;
+    font-weight: bold;
+    text-anchor: middle;
+}
+#fretboard .string-name { text-anchor: start; }
+#fretboard .muted-string {
+    fill: rgb(255, 120, 120);
+    font-size: 16px;
+    font-weight: bold;
+    text-anchor: middle;
+}
+#fretboard .shape { fill: rgba(70, 110, 255, 0.55); }
+#fretboard .shape-open { fill: none; stroke: rgba(110, 150, 255, 0.9); stroke-width: 2.5; }
+#fretboard .key-dot { fill: rgba(20, 20, 20, 0.55); stroke: rgba(200, 200, 200, 0.6); }
+#fretboard .key-dot-label {
+    fill: rgb(240, 240, 240);
+    font-size: 11px;
+    font-weight: bold;
+    text-anchor: middle;
+}
+#fretboard .lit {
+    fill: rgb(120, 200, 255);
+    opacity: 0;
+    transition: opacity 0.15s;
+    pointer-events: none;
+}
+#fretboard .lit.on { opacity: 0.9; transition: opacity 0.02s; }
+#fretboard text { pointer-events: none; }
+#fretboard .hit { fill: transparent; cursor: pointer; }
+
+#guitar-help {
+    color: rgb(243, 243, 243);
+    font-size: 12px;
+    font-weight: bold;
+    text-shadow: 0 0 4px black;
+}
