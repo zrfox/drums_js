@@ -28,24 +28,11 @@ header {
     flex-direction: row;
 }
 
-/* two rows like the computer keyboard: toms on the top row above F G H J */
-#drum-set {
-    display: grid;
-    grid-template-columns: repeat(10, auto);
+#drum-set svg {
+    display: block;
+    max-width: 95vw;
+    height: auto;
 }
-
-#drum-set button {
-    grid-row: 2;
-}
-
-#drum-set button.tom {
-    grid-row: 1;
-}
-
-#tom-high { grid-column: 4; }
-#tom-mid { grid-column: 5; }
-#tom-low { grid-column: 6; }
-#tom-floor { grid-column: 7; }
 
 
 [hidden] {
@@ -85,34 +72,6 @@ header {
     opacity: 0.6;
     font-size: 10px;
     margin-left: 4px;
-}
-
-#drum-set button {
-    padding: 10px;
-    margin: 3px;
-    transition: all 0.07s;
-    font-size: 10px;
-    color:rgb(243, 243, 243);
-    font-weight: bold;
-    min-width: 90px;
-    background-color: rgb(156, 156, 156, 0.3);
-    border-color: rgb(156, 156, 156);
-    border-width: 2px;
-    border-radius: 3px;
-}
-
-#drum-set .key-label {
-    display: flex;
-    justify-self: center;
-    font-size: 2rem;
-}
-
-
-#drum-set button.active {
-    transform: scale(1.2);
-    border-color: blue;
-    box-shadow: 100em;
-    text-shadow: 0 0 4px;
 }
 
 /* ---------- piano ---------- */
@@ -325,4 +284,101 @@ header {
     font-size: 12px;
     font-weight: bold;
     text-shadow: 0 0 4px black;
+}
+
+
+/* ---------- drum kit ---------- */
+
+#kit {
+    user-select: none;
+    touch-action: none;
+    font-family: sans-serif;
+}
+
+#kit .rug { fill: rgba(20, 18, 16, 0.6); }
+
+#kit .piece {
+    cursor: pointer;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+#kit .shell { fill: rgb(122, 90, 72); stroke: rgb(80, 58, 46); stroke-width: 2; }
+#kit .kick-shell { fill: rgb(70, 46, 36); stroke: rgb(122, 90, 72); stroke-width: 3; }
+#kit .head { fill: rgb(236, 230, 218); transition: fill 0.25s; }
+#kit .beater { fill: rgb(150, 150, 150); }
+
+#kit .cymbal { fill: rgb(205, 158, 62); stroke: rgb(150, 110, 40); stroke-width: 1.5; transition: fill 0.3s; }
+#kit .cymbal-groove { fill: none; stroke: rgba(120, 85, 25, 0.45); stroke-width: 1.5; }
+#kit .cymbal-bell { fill: rgb(150, 112, 42); }
+#kit .hihat-top { transition: transform 0.08s; }
+#kit .hihat.open .hihat-top { transform: translate(-7px, -7px); }
+#kit .hihat-top-cymbal { fill: rgb(218, 172, 76); }
+
+#kit .accessory { fill: rgb(155, 150, 144); stroke: rgb(100, 98, 94); stroke-width: 1.5; }
+#kit #piece-block .accessory { fill: rgb(176, 106, 58); stroke: rgb(120, 70, 36); }
+#kit .shaker { fill: rgb(196, 90, 90); stroke: rgb(140, 55, 55); stroke-width: 1.5; }
+
+#kit text { pointer-events: none; text-anchor: middle; font-weight: bold; }
+#kit .piece-key { font-size: 18px; fill: rgb(245, 240, 230); }
+#kit .piece-name { font-size: 9px; letter-spacing: 1px; fill: rgb(215, 205, 190); }
+#kit .piece-key.dark { fill: rgb(60, 42, 30); }
+#kit .piece-name.dark { fill: rgb(105, 85, 66); }
+#kit .piece-small { font-size: 11px; letter-spacing: 1px; fill: rgb(255, 248, 240); }
+#kit .hihat-state { font-size: 10px; letter-spacing: 1px; fill: rgb(230, 220, 200); }
+
+/* hits: drums flash and ripple, cymbals wobble, the kick pumps and its beater swings */
+#kit .piece.hit .head { fill: rgb(160, 195, 255); transition: fill 0s; }
+#kit .drum.hit { animation: drum-hit 0.18s ease-out; }
+#kit .cymbal.hit, #kit .hihat.hit { animation: cymbal-hit 0.5s ease-out; }
+#kit .cymbal.hit .cymbal, #kit .hihat.hit .cymbal { fill: rgb(255, 215, 120); transition: fill 0s; }
+#kit .kick.hit { animation: kick-hit 0.18s ease-out; }
+#kit .kick.hit .beater { animation: beater-hit 0.18s ease-out; }
+#kit .small.hit, #kit .shaker.hit { animation: small-hit 0.2s ease-out; }
+
+#kit .ripple {
+    fill: none;
+    stroke: rgba(160, 195, 255, 0.9);
+    stroke-width: 3;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ripple 0.45s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes drum-hit {
+    0% { transform: scale(1); }
+    30% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+@keyframes cymbal-hit {
+    0% { transform: rotate(0) scale(1); }
+    15% { transform: rotate(-6deg) scale(1.05); }
+    40% { transform: rotate(4deg) scale(1.02); }
+    70% { transform: rotate(-2deg) scale(1.01); }
+    100% { transform: rotate(0) scale(1); }
+}
+
+@keyframes kick-hit {
+    0% { transform: scale(1, 1); }
+    30% { transform: scale(1.04, 0.96); }
+    100% { transform: scale(1, 1); }
+}
+
+@keyframes beater-hit {
+    0% { transform: translateY(0); }
+    30% { transform: translateY(10px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes small-hit {
+    0% { transform: rotate(0); }
+    30% { transform: rotate(-8deg) scale(1.08); }
+    100% { transform: rotate(0); }
+}
+
+@keyframes ripple {
+    from { transform: scale(1); opacity: 1; }
+    to { transform: scale(1.45); opacity: 0; }
 }
